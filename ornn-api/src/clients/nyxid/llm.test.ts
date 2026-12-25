@@ -10,7 +10,9 @@
  * carries `tool_choice: "auto"` whenever tools are supplied.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
+import type { LookupAddress, LookupAllOptions } from "node:dns";
+import * as dns from "node:dns/promises";
 import {
   NyxLlmClient,
   type LlmProviderResolution,
@@ -53,11 +55,19 @@ interface CapturedRequest {
   headers: Record<string, string>;
 }
 
+// The client resolves the gateway before calling the fetch stub. Keep the
+// routing fixture independent of external DNS and restore the previous lookup.
+const gatewayDns: { lookup(host: string, options: LookupAllOptions): Promise<LookupAddress[]> } = dns;
+const stubLookup = () =>
+  spyOn(gatewayDns, "lookup").mockResolvedValue([{ address: "93.184.216.34", family: 4 }]);
+let lookup: ReturnType<typeof stubLookup>;
+
 const originalFetch = globalThis.fetch;
 let capturedRequests: CapturedRequest[];
 let fetchHandler: (req: Request) => Promise<Response> | Response;
 
 beforeEach(() => {
+  lookup = stubLookup();
   capturedRequests = [];
   fetchHandler = () => new Response("no handler set", { status: 500 });
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -88,6 +98,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  lookup.mockRestore();
   globalThis.fetch = originalFetch;
 });
 
