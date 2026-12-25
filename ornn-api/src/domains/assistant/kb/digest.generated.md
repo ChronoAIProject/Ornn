@@ -3,9 +3,9 @@
   Produced by ornn-api/scripts/build-assistant-kb.ts (#970).
   Re-run: `bun run scripts/build-assistant-kb.ts` from ornn-api/.
   budgetTokens: 18000
-  estimatedTokens: 11369
+  estimatedTokens: 11488
   sources:
-  - readme: ~2250 tok
+  - readme: ~2368 tok
   - claude-positioning: ~272 tok
   - architecture: ~223 tok
   - agent-manual-http: ~5491 tok (clipped)
@@ -131,6 +131,15 @@ flowchart LR
 ```
 
 Every API call is mediated by [`nyxid`](https://github.com/ChronoAIProject/NyxID) — the shared identity + brokering layer ChronoAI uses across products. The agent never holds a long-lived token: `nyxid` refreshes credentials transparently and brokers per-service access for each request.
+
+## SDK quickstart
+
+Read one skill by GUID and check the version returned by Ornn.
+Choose [TypeScript with Bun](sdk/typescript/README.md#install) or
+[Python 3.10+](sdk/python/README.md#install). Both examples use the same
+pinned source and make one GET with your NyxID access token.
+During alpha, [install from source](docs/SDK_PUBLISHING.md#pre-publish-install).
+The v1 registry release is planned separately ([#1017](https://github.com/ChronoAIProject/Ornn/issues/1017)).
 
 ## Quickstart
 
