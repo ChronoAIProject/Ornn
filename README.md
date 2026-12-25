@@ -115,6 +115,15 @@ flowchart LR
 
 Every API call is mediated by [`nyxid`](https://github.com/ChronoAIProject/NyxID) — the shared identity + brokering layer ChronoAI uses across products. The agent never holds a long-lived token: `nyxid` refreshes credentials transparently and brokers per-service access for each request.
 
+## SDK quickstart
+
+Read one skill by GUID and check the version returned by Ornn.
+Choose [TypeScript with Bun](sdk/typescript/README.md#install) or
+[Python 3.10+](sdk/python/README.md#install). Both examples use the same
+pinned source and make one GET with your NyxID access token.
+During alpha, [install from source](docs/SDK_PUBLISHING.md#pre-publish-install).
+The v1 registry release is planned separately ([#1017](https://github.com/ChronoAIProject/Ornn/issues/1017)).
+
 ## Quickstart
 
 > **Status:** alpha. The API surface can still change before v1 — pin a release tag if you ship to production.
